@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=poppins:wgth@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500,&family=poppins:wgth@300;400;500&display=swap');
 
 
 
@@ -67,12 +67,12 @@ h2 {
 
 }
 
-.brand:hover.logo{
-    transform:rotate(8deg) scale (1.08);
+.brand:hover .logo{
+    transform:rotate(8deg)scale(1.08);
 }
 
-.brand name {
-    font-family: 'playfair display', serif;
+.brand-name {
+    font-family: 'Playfair Display', serif;
     font-size: 1.6rem;
     font-weight: 700;
     color: #2C2C2C;
@@ -99,15 +99,12 @@ h2 {
 
 }
 
-.main-nav a:hover 
+.main-nav a:hover, 
 .main-nav a.focus-visible,
 .main-nav a.active {
     background-color: #8B263E;
     color: #FDF8F5;
 }
-
-
-
 
 
 .order-btn {
@@ -129,16 +126,66 @@ h2 {
     transform: translateY(-2px);
 }
 .hero {
-    margin: 0;
-    padding: 100px 20px;
-    text-align: center;
-    background-color: linear-gradient(180deg, #E8A5A5 0%, #FDF8F5 100%);
+  position: relative;
+  isolation: isolative;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: -1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  color: #ffffff;
+  padding: 20px;
+}
+
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: -1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  color: #ffffff;
+  padding: 20px;
 }
 
 .hero h1 {
     margin: 0 0 15px;
     font-size: 2.8rem;
     max-width: 800px;
+    color: #ffffff;
 
 }
 .tagline {
@@ -260,7 +307,7 @@ h2 {
 
 }
 
-.featured-card {
+.feature-card {
     padding: 30px 20px;
     background-color: #FDF8F5;
     border-top: 5px solid #E8A5A5;
@@ -373,7 +420,7 @@ h2 {
     font-weight: 500;
 }
 
-/* ---------- Footer ---------- */
+
 .site-footer {
     margin-top: 0;
     padding: 30px 20px;
@@ -387,7 +434,7 @@ h2 {
     margin: 6px 0;
 }
 
-/* ---------- Responsive ---------- */
+
 @media (max-width: 700px) {
     .site-header {
         flex-direction: column;
