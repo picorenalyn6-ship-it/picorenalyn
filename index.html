@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
+         
   <script src="js/script.js"></script>
     
     <header class="site-header">
@@ -54,7 +54,8 @@
             <h3> Pinky node Lip Tint</h3>
             <p>Soft-matte color that lasts all day. Available in 6 shades. </p>
             <p class="price">₱199</p>
-            <button type="button" class="order-btn" data-product="Pinky node Lip Tint">Order Now</button>
+           <button type="button" class="add-btn" data-name="Pinky Node Lip Tint" data-price="199" data-img="images/lips.jpg" data-shades="Rose Pink:#E8788A,Nude Beige:#D9A58B,Coral:#F07C63,Berry:#9B2D4F,Mauve:#B0687C,Brick Red:#A53A2D">Add to Cart</button>
+           <button type="button" class="order-btn" data-name="Pinky Node Lip Tint" data-price="199" data-img="images/lips.jpg" data-shades="Rose Pink:#E8788A,Nude Beige:#D9A58B,Coral:#F07C63,Berry:#9B2D4F,Mauve:#B0687C,Brick Red:#A53A2D">Buy Now</button>
           </div>
 
           </article>
@@ -66,7 +67,8 @@
              <p> Lightweight coverage with shades for different skin tones.</p>
              <p class="price">₱399</p>
 
-             <button type="button" class="order-btn" data-product="Skin Glow Foundation">Order Now</button>
+             <button type="button" class="add-btn" data-name="Skin Glow Foundation" data-price="399" data-img="images/face.jpg" data-shades="Fair:#F5D7C3,Light:#EBC3A3,Medium:#D9A47E,Tan:#C08460,Deep:#8D5A3B">Add to Cart</button>
+             <button type="button" class="order-btn" data-name="Skin Glow Foundation" data-price="399" data-img="images/face.jpg" data-shades="Fair:#F5D7C3,Light:#EBC3A3,Medium:#D9A47E,Tan:#C08460,Deep:#8D5A3B">Buy Now</button>
 
             </div>
 
@@ -252,17 +254,93 @@ are the women walking in our own confidence of our own beauty.</p>
                 'Thank you! Your message has been received.';
             this.reset();
         });
-    </script><script>
-    document.querySelectorAll('.order-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            var product = btn.dataset.product;
-            document.getElementById('message').value =
-                'Hello! I want to order: ' + product + '. Quantity: 1';
-            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-            document.getElementById('name').focus({ preventScroll: true });
-        });
-    });
-</script>
+    
+    </script>
 
+    <!-- 1. Cart drawer -->
+    <div class="overlay" id="overlay"></div>
+
+    <aside class="cart-drawer" id="cart-drawer">
+      <div class="cart-head">
+        <h2>My Cart</h2>
+        <button type="button" id="cart-close" class="icon-btn">✕</button>
+      </div>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="cart-foot">
+        <div class="cart-total"><span>Total</span><strong id="cart-total">₱0</strong></div>
+        <button type="button" id="checkout-btn" class="cta-button">Check Out</button>
+      </div>
+    </aside>
+
+    <!-- 2. Checkout window -->
+    <div class="modal" id="checkout-modal">
+      <div class="modal-box">
+        <button type="button" id="checkout-close" class="icon-btn modal-x">✕</button>
+
+        <div id="checkout-step">
+          <h2>Check Out</h2>
+          <div id="summary" class="summary"></div>
+          <form id="checkout-form" class="contact-form">
+            <label for="c-name">Full Name</label>
+            <input type="text" id="c-name" required>
+
+            <label for="c-phone">Phone Number</label>
+            <input type="tel" id="c-phone" required placeholder="09xx xxx xxxx">
+
+            <label for="c-address">Delivery Address</label>
+            <textarea id="c-address" rows="3" required placeholder="House no., street, barangay, city"></textarea>
+
+            <label for="c-pay">Payment Method</label>
+            <select id="c-pay">
+              <option>Cash on Delivery</option>
+              <option>GCash</option>
+              <option>Bank Transfer</option>
+            </select>
+
+            <button type="submit" class="cta-button">Place Order</button>
+          </form>
+        </div>
+
+        <div id="success-step" class="success" hidden>
+          <h2>Order Placed! 🎉</h2>
+          <p>Thank you, <strong id="s-name"></strong>.</p>
+          <p>Your order number is <strong id="s-id"></strong></p>
+          <p id="s-total"></p>
+          <button type="button" id="success-close" class="cta-button">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Shade window -->
+    <div class="modal" id="shade-modal">
+      <div class="modal-box shade-box">
+        <button type="button" id="sh-close" class="icon-btn modal-x">✕</button>
+
+        <div class="shade-top">
+          <img id="sh-img" src="" alt="">
+          <div>
+            <h3 id="sh-name"></h3>
+            <p class="price" id="sh-price"></p>
+          </div>
+        </div>
+
+        <p class="shade-label">Shade: <strong id="sh-chosen">Please select</strong></p>
+        <div id="sh-list" class="shade-list"></div>
+
+        <div class="shade-qty-row">
+          <span>Quantity</span>
+          <div class="qty">
+            <button type="button" id="sh-minus">−</button>
+            <span id="sh-qty">1</span>
+            <button type="button" id="sh-plus">+</button>
+          </div>
+        </div>
+
+        <p id="sh-error" class="sh-error"></p>
+        <button type="button" id="sh-confirm" class="cta-button">Add to Cart</button>
+      </div>
+    </div>
+
+    <script src="js/shop.js"></script>
 </body>
-</html>  
+</html>
