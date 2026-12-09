@@ -552,7 +552,14 @@ h2 {
     transition: opacity 0.3s;
     z-index: 200;
 }
-.overlay.show { opacity: 1; pointer-events: auto; }
+.overlay.show,
+.modal.show {
+  display: flex; 
+}
+
+.cart-drawer.open {
+  transform: translateX(0); 
+}
 
 .cart-drawer {
     position: fixed; top: 0; right: 0;
